@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORBIT AI - Student Productivity Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-container">
+        <div class="landing-content">
+            <div class="logo-container">
+                <i class="fas fa-rocket logo-icon"></i>
+                <h1>ORBIT AI</h1>
+            </div>
+            <p class="tagline">Your Student Productivity Hub</p>
+            <p class="description">Boost your academic and professional journey with AI-powered tools for career development, coding, collaboration, and more.</p>
+            
+            <button class="btn btn--primary btn--lg google-signin-btn" id="googleSignIn">
+                <i class="fab fa-google"></i>
+                Sign in with Google
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app-container hidden">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo-small">
+                    <i class="fas fa-rocket"></i>
+                    <span>ORBIT AI</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-icon">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <div class="user-profile" id="userProfile">
+                    <img src="/api/placeholder/32/32" alt="Profile" class="profile-img">
+                    <span class="user-name" id="userName">Alex Johnson</span>
+                </div>
+                <button class="btn btn--outline btn--sm" id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-module="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#career" class="nav-item" data-module="career">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Career Tools</span>
+                </a>
+                <a href="#productivity" class="nav-item" data-module="productivity">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Productivity</span>
+                </a>
+                <a href="#collaboration" class="nav-item" data-module="collaboration">
+                    <i class="fas fa-users"></i>
+                    <span>Collaboration</span>
+                </a>
+                <a href="#code-ide" class="nav-item" data-module="codeIde">
+                    <i class="fas fa-code"></i>
+                    <span>Code IDE</span>
+                </a>
+                <a href="#voice" class="nav-item" data-module="voice">
+                    <i class="fas fa-microphone"></i>
+                    <span>Voice Assistant</span>
+                </a>
+                <a href="#settings" class="nav-item" data-module="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Dashboard Module -->
+            <div id="dashboard-module" class="module active">
+                <div class="module-header">
+                    <h1>Welcome back, <span id="welcomeName">Alex</span>!</h1>
+                    <p class="text-secondary">Here's your productivity overview</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="documentsCount">12</h3>
+                            <p>Documents Created</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="hoursCount">8.5</h3>
+                            <p>Hours Practiced</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="messagesCount">127</h3>
+                            <p>Chat Messages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="codeFilesCount">23</h3>
+                            <p>Code Files</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Recent Activity</h3>
+                            <div id="recentActivity" class="activity-list">
+                                <!-- Activity items will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="btn btn--secondary btn--sm" data-module="career">
+                                    <i class="fas fa-file-pdf"></i>
+                                    Create Resume
+                                </button>
+                                <button class="btn btn--secondary btn--sm" data-module="collaboration">
+                                    <i class="fas fa-comments"></i>
+                                    Join Chat
+                                </button>
+                                <button class="btn btn--secondary btn--sm" data-module="codeIde">
+                                    <i class="fas fa-code"></i>
+                                    New Code File
+                                </button>
+                                <button class="btn btn--secondary btn--sm" data-module="voice">
+                                    <i class="fas fa-microphone"></i>
+                                    Practice Speech
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Tools Module -->
+            <div id="career-module" class="module">
+                <div class="module-header">
+                    <h1>Career Tools</h1>
+                    <p class="text-secondary">Build your professional presence with AI-powered tools</p>
+                </div>
+
+                <div class="career-tabs">
+                    <button class="tab-btn active" data-tab="resume">Resume Builder</button>
+                    <button class="tab-btn" data-tab="portfolio">Portfolio</button>
+                    <button class="tab-btn" data-tab="documents">Documents</button>
+                    <button class="tab-btn" data-tab="presentations">Presentations</button>
+                </div>
+
+                <!-- Resume Builder Tab -->
+                <div id="resume-tab" class="tab-content active">
+                    <div class="tool-layout">
+                        <div class="tool-form">
+                            <h3>Resume Information</h3>
+                            <form id="resumeForm">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="resumeName" placeholder="Your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="resumeEmail" placeholder="your.email@domain.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Experience</label>
+                                    <textarea class="form-control" id="resumeExperience" rows="4" placeholder="Describe your work experience..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Skills</label>
+                                    <input type="text" class="form-control" id="resumeSkills" placeholder="JavaScript, Python, React, etc.">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Education</label>
+                                    <textarea class="form-control" id="resumeEducation" rows="3" placeholder="Your educational background..."></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn--primary" id="generateResume">
+                                        <i class="fas fa-magic"></i>
+                                        AI Generate Resume
+                                    </button>
+                                    <button type="button" class="btn btn--outline" id="exportResume">
+                                        <i class="fas fa-download"></i>
+                                        Export PDF
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="tool-preview">
+                            <h3>Resume Preview</h3>
+                            <div id="resumePreview" class="preview-area">
+                                <p class="placeholder-text">Fill out the form and click "AI Generate Resume" to see your professional resume</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Tab -->
+                <div id="portfolio-tab" class="tab-content">
+                    <div class="tool-layout">
+                        <div class="tool-form">
+                            <h3>Portfolio Configuration</h3>
+                            <div class="form-group">
+                                <label class="form-label">Choose Theme</label>
+                                <div class="theme-selector" id="themeSelector">
+                                    <!-- Themes will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Profile Bio</label>
+                                <textarea class="form-control" id="portfolioBio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Projects (comma separated)</label>
+                                <input type="text" class="form-control" id="portfolioProjects" placeholder="Project 1, Project 2, Project 3">
+                            </div>
+                            <button type="button" class="btn btn--primary" id="generatePortfolio">
+                                <i class="fas fa-paint-brush"></i>
+                                Generate Portfolio Site
+                            </button>
+                        </div>
+                        <div class="tool-preview">
+                            <h3>Portfolio Preview</h3>
+                            <div id="portfolioPreview" class="preview-area">
+                                <p class="placeholder-text">Configure your portfolio settings to see the preview</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Tab -->
+                <div id="documents-tab" class="tab-content">
+                    <div class="tool-layout">
+                        <div class="tool-form">
+                            <h3>Document Generator</h3>
+                            <div class="form-group">
+                                <label class="form-label">Document Type</label>
+                                <select class="form-control" id="documentType">
+                                    <option value="essay">Essay</option>
+                                    <option value="report">Report</option>
+                                    <option value="notes">Study Notes</option>
+                                    <option value="article">Article</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Topic/Outline</label>
+                                <textarea class="form-control" id="documentTopic" rows="4" placeholder="Describe the topic or provide an outline..."></textarea>
+                            </div>
+                            <button type="button" class="btn btn--primary" id="generateDocument">
+                                <i class="fas fa-file-alt"></i>
+                                AI Generate Content
+                            </button>
+                        </div>
+                        <div class="tool-preview">
+                            <h3>Document Editor</h3>
+                            <div id="documentEditor" class="editor-area">
+                                <div class="editor-toolbar">
+                                    <button class="editor-btn"><i class="fas fa-bold"></i></button>
+                                    <button class="editor-btn"><i class="fas fa-italic"></i></button>
+                                    <button class="editor-btn"><i class="fas fa-underline"></i></button>
+                                    <button class="editor-btn"><i class="fas fa-list-ul"></i></button>
+                                </div>
+                                <div class="editor-content" contenteditable="true" placeholder="Generated content will appear here..."></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presentations Tab -->
+                <div id="presentations-tab" class="tab-content">
+                    <div class="tool-layout">
+                        <div class="tool-form">
+                            <h3>Presentation Generator</h3>
+                            <div class="form-group">
+                                <label class="form-label">Presentation Topic</label>
+                                <input type="text" class="form-control" id="presentationTopic" placeholder="Enter your presentation topic">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Key Points (one per line)</label>
+                                <textarea class="form-control" id="presentationOutline" rows="6" placeholder="Main point 1&#10;Main point 2&#10;Main point 3"></textarea>
+                            </div>
+                            <button type="button" class="btn btn--primary" id="generatePresentation">
+                                <i class="fas fa-presentation"></i>
+                                AI Generate Slides
+                            </button>
+                        </div>
+                        <div class="tool-preview">
+                            <h3>Slide Preview</h3>
+                            <div id="slidePreview" class="slide-container">
+                                <div class="slide-navigation">
+                                    <button class="btn btn--outline btn--sm" id="prevSlide">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <span id="slideCounter">Slide 1 of 1</span>
+                                    <button class="btn btn--outline btn--sm" id="nextSlide">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <div id="slideContent" class="slide-content">
+                                    <p class="placeholder-text">Generate slides to see preview</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Productivity Module -->
+            <div id="productivity-module" class="module">
+                <div class="module-header">
+                    <h1>Productivity Tools</h1>
+                    <p class="text-secondary">Manage your freelance work and business documents</p>
+                </div>
+
+                <div class="productivity-tabs">
+                    <button class="tab-btn active" data-tab="invoice">Invoice Generator</button>
+                    <button class="tab-btn" data-tab="quotes">Quotes</button>
+                </div>
+
+                <!-- Invoice Tab -->
+                <div id="invoice-tab" class="tab-content active">
+                    <div class="tool-layout">
+                        <div class="tool-form">
+                            <h3>Invoice Details</h3>
+                            <form id="invoiceForm">
+                                <div class="form-group">
+                                    <label class="form-label">Client Name</label>
+                                    <input type="text" class="form-control" id="clientName" placeholder="Client or company name">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Client Email</label>
+                                    <input type="email" class="form-control" id="clientEmail" placeholder="client@company.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Invoice Items</label>
+                                    <div id="invoiceItems">
+                                        <div class="invoice-item">
+                                            <input type="text" class="form-control" placeholder="Description" name="description">
+                                            <input type="number" class="form-control" placeholder="Quantity" name="quantity" value="1">
+                                            <input type="number" class="form-control" placeholder="Rate" name="rate" step="0.01">
+                                            <button type="button" class="btn btn--outline btn--sm remove-item">Remove</button>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn--secondary btn--sm" id="addInvoiceItem">Add Item</button>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Due Date</label>
+                                    <input type="date" class="form-control" id="invoiceDueDate">
+                                </div>
+                                <button type="button" class="btn btn--primary" id="generateInvoice">Generate Invoice</button>
+                            </form>
+                        </div>
+                        <div class="tool-preview">
+                            <h3>Invoice Preview</h3>
+                            <div id="invoicePreview" class="preview-area">
+                                <p class="placeholder-text">Fill out the invoice details to see preview</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quotes Tab -->
+                <div id="quotes-tab" class="tab-content">
+                    <div class="tool-layout">
+                        <div class="tool-form">
+                            <h3>Quote Generator</h3>
+                            <p class="text-secondary">Create professional project quotes</p>
+                            <div class="form-group">
+                                <label class="form-label">Project Name</label>
+                                <input type="text" class="form-control" placeholder="Project name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Estimated Hours</label>
+                                <input type="number" class="form-control" placeholder="Total hours">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Hourly Rate</label>
+                                <input type="number" class="form-control" placeholder="Rate per hour" step="0.01">
+                            </div>
+                            <button type="button" class="btn btn--primary">Generate Quote</button>
+                        </div>
+                        <div class="tool-preview">
+                            <h3>Quote Preview</h3>
+                            <div class="preview-area">
+                                <p class="placeholder-text">Quote preview will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collaboration Module -->
+            <div id="collaboration-module" class="module">
+                <div class="module-header">
+                    <h1>Collaboration Hub</h1>
+                    <p class="text-secondary">Connect with peers and get AI assistance</p>
+                </div>
+
+                <div class="collaboration-layout">
+                    <div class="chat-sidebar">
+                        <div class="chat-header">
+                            <h3>Chat Rooms</h3>
+                            <button class="btn btn--outline btn--sm" id="createRoom">
+                                <i class="fas fa-plus"></i>
+                                New Room
+                            </button>
+                        </div>
+                        <div id="chatRooms" class="chat-rooms">
+                            <!-- Chat rooms will be loaded here -->
+                        </div>
+                        
+                        <div class="ai-assistant-section">
+                            <h4>AI Assistant</h4>
+                            <button class="btn btn--secondary btn--sm" id="openAiChat">
+                                <i class="fas fa-robot"></i>
+                                Chat with AI
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-main">
+                        <div class="chat-header">
+                            <h3 id="currentRoomName">Select a room to start chatting</h3>
+                        </div>
+                        <div id="chatMessages" class="chat-messages">
+                            <p class="placeholder-text">Select a chat room to view messages</p>
+                        </div>
+                        <div class="chat-input-section">
+                            <div class="chat-input">
+                                <input type="text" class="form-control" id="messageInput" placeholder="Type your message..." disabled>
+                                <button class="btn btn--primary" id="sendMessage" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code IDE Module -->
+            <div id="codeIde-module" class="module">
+                <div class="module-header">
+                    <h1>Code IDE</h1>
+                    <p class="text-secondary">Write, test, and improve your code with AI assistance</p>
+                </div>
+
+                <div class="ide-layout">
+                    <div class="ide-toolbar">
+                        <select class="form-control language-selector" id="languageSelector">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                        </select>
+                        <button class="btn btn--outline btn--sm" id="runCode">
+                            <i class="fas fa-play"></i>
+                            Run
+                        </button>
+                        <button class="btn btn--secondary btn--sm" id="aiFixCode">
+                            <i class="fas fa-magic"></i>
+                            AI Fix
+                        </button>
+                        <button class="btn btn--outline btn--sm" id="saveCode">
+                            <i class="fas fa-save"></i>
+                            Save
+                        </button>
+                    </div>
+                    
+                    <div class="ide-main">
+                        <div class="code-editor-container">
+                            <textarea id="codeEditor" class="code-editor" placeholder="// Start coding here..."></textarea>
+                        </div>
+                        
+                        <div class="ide-panels">
+                            <div class="panel">
+                                <h4>Output</h4>
+                                <div id="codeOutput" class="output-area"></div>
+                            </div>
+                            <div class="panel">
+                                <h4>AI Suggestions</h4>
+                                <div id="aiSuggestions" class="suggestions-area">
+                                    <p class="placeholder-text">AI suggestions will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Assistant Module -->
+            <div id="voice-module" class="module">
+                <div class="module-header">
+                    <h1>Voice Assistant</h1>
+                    <p class="text-secondary">Practice speech and improve your communication skills</p>
+                </div>
+
+                <div class="voice-tabs">
+                    <button class="tab-btn active" data-tab="practice">Speech Practice</button>
+                    <button class="tab-btn" data-tab="roleplay">AI Roleplay</button>
+                </div>
+
+                <!-- Speech Practice Tab -->
+                <div id="practice-tab" class="tab-content active">
+                    <div class="voice-layout">
+                        <div class="voice-controls">
+                            <div class="record-section">
+                                <button class="record-btn" id="recordBtn">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <p id="recordStatus">Click to start recording</p>
+                                <div class="timer" id="recordTimer">00:00</div>
+                            </div>
+                            
+                            <div class="voice-scenarios">
+                                <h4>Practice Scenarios</h4>
+                                <div id="voiceScenarios" class="scenario-list">
+                                    <!-- Scenarios will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="voice-analysis">
+                            <h3>Live Transcript</h3>
+                            <div id="liveTranscript" class="transcript-area">
+                                <p class="placeholder-text">Start recording to see your speech transcript</p>
+                            </div>
+                            
+                            <h3>Analysis Dashboard</h3>
+                            <div class="analysis-grid">
+                                <div class="analysis-card">
+                                    <h4>Speaking Speed</h4>
+                                    <div class="metric">
+                                        <span id="wpmCount">0</span>
+                                        <small>WPM</small>
+                                    </div>
+                                </div>
+                                <div class="analysis-card">
+                                    <h4>Filler Words</h4>
+                                    <div class="metric">
+                                        <span id="fillerCount">0</span>
+                                        <small>Detected</small>
+                                    </div>
+                                </div>
+                                <div class="analysis-card">
+                                    <h4>Grammar Score</h4>
+                                    <div class="metric">
+                                        <span id="grammarScore">--</span>
+                                        <small>/100</small>
+                                    </div>
+                                </div>
+                                <div class="analysis-card">
+                                    <h4>Confidence</h4>
+                                    <div class="metric">
+                                        <span id="confidenceLevel">--</span>
+                                        <small>%</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Roleplay Tab -->
+                <div id="roleplay-tab" class="tab-content">
+                    <div class="roleplay-layout">
+                        <div class="roleplay-setup">
+                            <h3>Choose Scenario</h3>
+                            <div class="scenario-cards">
+                                <div class="scenario-card" data-scenario="interview">
+                                    <i class="fas fa-briefcase"></i>
+                                    <h4>Job Interview</h4>
+                                    <p>Practice common interview questions</p>
+                                </div>
+                                <div class="scenario-card" data-scenario="presentation">
+                                    <i class="fas fa-presentation"></i>
+                                    <h4>Presentation</h4>
+                                    <p>Improve public speaking skills</p>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary" id="startRoleplay">Start Session</button>
+                        </div>
+                        
+                        <div class="roleplay-session" id="roleplaySession" style="display: none;">
+                            <div class="conversation-area" id="conversationArea">
+                                <!-- Conversation will appear here -->
+                            </div>
+                            <div class="roleplay-controls">
+                                <button class="btn btn--outline" id="endRoleplay">End Session</button>
+                                <button class="btn btn--secondary" id="getFeedback">Get Feedback</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Module -->
+            <div id="settings-module" class="module">
+                <div class="module-header">
+                    <h1>Settings</h1>
+                    <p class="text-secondary">Customize your ORBIT AI experience</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Profile Settings</h3>
+                            <div class="form-group">
+                                <label class="form-label">Display Name</label>
+                                <input type="text" class="form-control" id="settingsName" value="Alex Johnson">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="settingsEmail" value="alex.johnson@gmail.com">
+                            </div>
+                            <button class="btn btn--primary">Update Profile</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Preferences</h3>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" checked> Email notifications
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" checked> AI suggestions
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox"> Dark mode
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator hidden">
+        <div class="loading-spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Modal for Create Room -->
+    <div id="createRoomModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Create New Chat Room</h3>
+            <div class="form-group">
+                <label class="form-label">Room Name</label>
+                <input type="text" class="form-control" id="newRoomName" placeholder="Enter room name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" id="newRoomDescription" placeholder="Room description..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn--outline" id="cancelCreateRoom">Cancel</button>
+                <button class="btn btn--primary" id="confirmCreateRoom">Create Room</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
